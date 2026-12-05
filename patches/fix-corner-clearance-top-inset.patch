@@ -1,14 +1,9 @@
-diff --git a/Loop/View Controllers/StatusTableViewController.swift b/Loop/View Controllers/StatusTableViewController.swift
---- a/Loop/View Controllers/StatusTableViewController.swift
-+++ b/Loop/View Controllers/StatusTableViewController.swift
-@@ -369,7 +369,5 @@
--    private var cornerClearanceTopInset: CGFloat {
--        guard #available(iOS 26.0, *),
--              let window = view.window else { return 0 }
--        return max(0,
--                   window.edgeInsets(for: .safeArea(cornerAdaptation: .vertical)).top -
--                   window.safeAreaInsets.top)
--    }
-+    private var cornerClearanceTopInset: CGFloat {
+diff --git a/Loop/Loop/View Controllers/StatusTableViewController.swift b/Loop/Loop/View Controllers/StatusTableViewController.swift
+--- a/Loop/Loop/View Controllers/StatusTableViewController.swift
++++ b/Loop/Loop/View Controllers/StatusTableViewController.swift
+@@ -370,3 +370,3 @@
+     private var cornerClearanceTopInset: CGFloat {
+-        guard #available(iOS 26.0, *), let window = view.window else { return 0 }
+-        return max(0, window.edgeInsets(for: .safeArea(cornerAdaptation: .vertical)).top - window.safeAreaInsets.top)
 +        return 0
-+    }
+     }
