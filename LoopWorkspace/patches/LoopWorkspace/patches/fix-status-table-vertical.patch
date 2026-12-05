@@ -1,0 +1,7 @@
+--- a/Loop/View Controllers/StatusTableViewController.swift
++++ b/Loop/View Controllers/StatusTableViewController.swift
+@@ -369,7 +369,7 @@
+     private var cornerClearanceTopInset: CGFloat {
+         guard #available(iOS 26.0, *), let window = view.window else { return 0 }
+-        return max(0, window.safeAreaInsets(for: .vertical)).top - window.safeAreaInsets.top
++        return max(0, window.safeAreaInsets(for: UIWindowScene.InterfaceOrientationMask.vertical)).top - window.safeAreaInsets.top }
