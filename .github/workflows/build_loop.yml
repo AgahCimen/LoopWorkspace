@@ -203,6 +203,7 @@ jobs:
         run: |
           sudo xcode-select --switch /Applications/Xcode_16.2.app/Contents/Developer
           xcodebuild -downloadPlatform iOS
+          xcodebuild -downloadPlatform watchOS
 
       - name: Checkout Repo for building
         uses: actions/checkout@v5
