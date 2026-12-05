@@ -215,7 +215,6 @@ jobs:
       # Customize Loop: Download and apply patches
       - name: Customize Loop
         run: |
-
           # LoopWorkspace patches
           # -applies any patches located in the LoopWorkspace/patches/ directory
           if $(ls ./patches/* &> /dev/null); then
@@ -238,6 +237,13 @@ jobs:
           # and make sure to specify the submodule by setting "--directory=(submodule_name)".
           # Several patches may be added per submodule.
           # Adding comments (#) may be useful to easily tell the individual patches apart.
+          
+        - name: Fix MedtrumKit OSLog syntax error
+        run: |
+          if [ -f "MedtrumKit/Common/OSLog.swift" ]; then
+            sed -i '' '80s/,//' MedtrumKit/Common/OSLog.swift
+            echo "OSLog.swift 80. satırdaki virgül temizlendi."
+          fi
 
       # Patch Fastlane Match to not print tables
       - name: Patch Match Tables
